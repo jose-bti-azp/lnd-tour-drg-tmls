@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="ca">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.className+=" js"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tour Timeless de Dr. Grandel · Tallers gratuïts per a professionals de l'estètica</title>
-<meta name="description" content="Tour Timeless: tallers gratuïts de formació especialitzada per a professionals de l'estètica: 9 tallers a 8 ciutats. Protocol de cabina Timeless de Dr. Grandel. Places limitades.">
+<title>Tour Timeless de Dr. Grandel · Talleres gratuitos para profesionales de la estética</title>
+<meta name="description" content="Tour Timeless: talleres gratuitos de formación especializada para profesionales de la estética: 9 talleres en 8 ciudades. Protocolo de cabina Timeless de Dr. Grandel. Plazas limitadas.">
 <link rel="canonical" href="https://tour-timeless.dr-grandel.es/">
 <link rel="icon" href="img/monogram.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ca_ES">
-<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
 <meta property="og:url" content="https://tour-timeless.dr-grandel.es/">
-<meta property="og:title" content="Tour Timeless de Dr. Grandel · Tallers gratuïts per a professionals">
-<meta property="og:description" content="9 tallers a 8 ciutats, edició de matí i de tarda. Formació especialitzada en el protocol de cabina Timeless. Places limitades.">
+<meta property="og:title" content="Tour Timeless de Dr. Grandel · Talleres gratuitos para profesionales">
+<meta property="og:description" content="9 talleres en 8 ciudades, edición de mañana y de tarde. Formación especializada en el protocolo de cabina Timeless. Plazas limitadas.">
 <meta property="og:image" content="https://tour-timeless.dr-grandel.es/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tour Timeless de Dr. Grandel · Talleres gratuitos para profesionales">
+<meta name="twitter:description" content="9 talleres en 8 ciudades, edición de mañana y de tarde. Formación especializada en el protocolo de cabina Timeless. Plazas limitadas.">
+<meta name="twitter:image" content="https://tour-timeless.dr-grandel.es/img/og.jpg">
 <meta name="theme-color" content="#0f3b2d">
 <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -378,8 +381,8 @@ html.tt-edit .float,html.tt-edit .igfab,html.tt-edit .igcard{display:none!import
   <div class="wrap nav">
     <a class="brand" href="#inici" aria-label="Dr. Grandel"><img src="img/wordmark-dark.svg" alt="Dr. Grandel"></a>
     <div class="lang" role="group" aria-label="Idioma / Idioma">
-      <button type="button" data-lang="ca" aria-pressed="true" lang="ca" title="Català">CA</button>
-      <button type="button" data-lang="es" aria-pressed="false" lang="es" title="Castellano">ES</button>
+      <button type="button" data-lang="ca" aria-pressed="false" lang="ca" title="Català">CA</button>
+      <button type="button" data-lang="es" aria-pressed="true" lang="es" title="Castellano">ES</button>
     </div>
   </div>
 </header>
@@ -805,7 +808,7 @@ html.tt-edit .float,html.tt-edit .igfab,html.tt-edit .igcard{display:none!import
   $$("[data-i18n-aria]").forEach(function(el){ CA[el.getAttribute("data-i18n-aria")] = el.getAttribute("aria-label"); });
 
   var ORIG_CA = Object.assign({}, CA), ORIG_ES = Object.assign({}, ES), ORIG_DE = Object.assign({}, DE);
-  var state = { lang:"ca", city:null, ed:null };
+  var state = { lang:"es", city:null, ed:null };
 
   function today(){ var d=new Date(); return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
   function pd(s){ var p=s.split("-"); return new Date(+p[0],p[1]-1,+p[2]); }
@@ -817,7 +820,7 @@ html.tt-edit .float,html.tt-edit .igfab,html.tt-edit .igcard{display:none!import
   function dictOf(l){ return l==="es" ? ES : (l==="de" ? DE : CA); }
   function shareUrl(){
     var p = [];
-    if(state.lang!=="ca") p.push("lang="+state.lang);
+    if(state.lang!=="es") p.push("lang="+state.lang);
     if(FORZADA && state.asesora) p.push("a="+state.asesora);   // al compartir, se mantiene la asesora
     return SITE + (p.length ? "?"+p.join("&") : "");
   }
@@ -833,12 +836,11 @@ html.tt-edit .float,html.tt-edit .igfab,html.tt-edit .igcard{display:none!import
     $$("[data-i18n-aria]").forEach(function(el){ var k=el.getAttribute("data-i18n-aria"); if(dict[k]!=null) el.setAttribute("aria-label",dict[k]); });
     $$(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang")===l)); });
     document.title = T[l].title;
-    if(l!=="de"){ try{ localStorage.setItem("tt_lang", l); }catch(e){} }
     renderCities(); update();
     if(window.TT) TT._marks();
     if(window.TT && TT.onLang) TT.onLang(l);
   }
-  $$(".lang button").forEach(function(b){ b.addEventListener("click", function(){ track("idioma-"+b.getAttribute("data-lang")); setLang(b.getAttribute("data-lang")); }); });
+  $$(".lang button").forEach(function(b){ b.addEventListener("click", function(){ var l=b.getAttribute("data-lang"); track("idioma-"+l); setLang(l); try{ localStorage.setItem("tt_lang2", l); }catch(e){} }); });
 
   /* ---------- listado de ciudades (bloque «9 tallers a 8 ciutats») ---------- */
   function renderCities(){
@@ -1073,9 +1075,11 @@ html.tt-edit .float,html.tt-edit .igfab,html.tt-edit .igcard{display:none!import
   /* ---------- arranque: idioma (?lang=es o el último elegido) y ciudad (?c=girona) ---------- */
   var q = {};
   try{ new URLSearchParams(location.search).forEach(function(v,k){ q[k]=v.toLowerCase(); }); }catch(e){}
-  var lang = "ca";
+  /* castellano por defecto; solo se recuerda el idioma que la persona elige con los botones CA/ES (clave tt_lang2;
+     la antigua tt_lang se guardaba sola en cada visita y dejaría en catalán a quien ya entró antes) */
+  var lang = "es";
   if(q.lang==="es"||q.lang==="ca"||q.lang==="de") lang=q.lang;
-  else { try{ var sv=localStorage.getItem("tt_lang"); if(sv==="es"||sv==="ca") lang=sv; }catch(e){} }
+  else { try{ var sv=localStorage.getItem("tt_lang2"); if(sv==="es"||sv==="ca") lang=sv; }catch(e){} }
   if(ASESORAS[q.a] && CONVOCA[ASESORAS[q.a]]){ FORZADA = CONVOCA[ASESORAS[q.a]]; state.asesora = q.a; }
   var pre = byId(q.c || q.ciutat || q.ciudad || "");
   if(pre && !past(pre)) state.city = pre.id;
